@@ -10,10 +10,16 @@ client = TavilyClient(
 
 
 def tavily_search(query):
-    response = client.search(
-        query= query,
-        max_results= 5
-    )
+    try:
+        response = client.search(
+            query=query,
+            max_results=5,
+        )
+    except Exception:
+        return (
+            "Hotel search is temporarily unavailable. "
+            "Use reputable booking sites to confirm current hotel availability and prices."
+        )
 
     results = []
 

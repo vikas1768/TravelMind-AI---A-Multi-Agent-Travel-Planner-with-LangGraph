@@ -95,7 +95,13 @@ def flight_agent(state: TravelState):
 
 def hotel_agent(state: TravelState):
     query = f"Best hotels for {state['user_query']}"
-    hotel_results = tavily_search(query)
+    try:
+        hotel_results = tavily_search(query)
+    except Exception:
+        hotel_results = (
+            "Hotel search is temporarily unavailable. "
+            "Use reputable booking sites to confirm current hotel availability and prices."
+        )
 
     return {
         "hotel_results": hotel_results,
